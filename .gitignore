@@ -1,0 +1,5 @@
+config.php
+logs/*
+!logs/.gitkeep
+public/media/*
+!public/media/.htaccess
