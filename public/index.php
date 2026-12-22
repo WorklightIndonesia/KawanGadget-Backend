@@ -13,6 +13,41 @@ $routes = [
     ['GET',  '/v1/health',       'health',       null],
     ['POST', '/v1/staff/login',  'staff_login',  null],
     ['POST', '/v1/staff/logout', 'staff_logout', 'staff'],
+
+    ['POST', '/v1/auth/register', 'member_register', null],
+    ['POST', '/v1/auth/login',    'member_login',    null],
+    ['POST', '/v1/auth/logout',   'member_logout',   'member'],
+
+    ['GET',    '/v1/me',                        'me_get',             'member'],
+    ['PATCH',  '/v1/me',                        'me_update',          'member'],
+    ['DELETE', '/v1/me',                        'me_delete',          'member'],
+    ['POST',   '/v1/me/pin',                    'me_change_pin',      'member'],
+    ['POST',   '/v1/me/barcode/rotate',         'me_rotate_barcode',  'member'],
+    ['GET',    '/v1/me/points',                 'me_points',          'member'],
+    ['GET',    '/v1/me/redemptions',            'me_redemptions',     'member'],
+    ['GET',    '/v1/me/devices',                'me_devices',         'member'],
+    ['GET',    '/v1/me/favorites',              'me_favorites',       'member'],
+    ['PUT',    '/v1/me/favorites/{product_id}', 'me_favorite_put',    'member'],
+    ['DELETE', '/v1/me/favorites/{product_id}', 'me_favorite_delete', 'member'],
+    ['GET',    '/v1/rewards',                   'rewards_list',       'member'],
+
+    ['GET',  '/v1/cashier/members',               'cashier_member',              'kasir'],
+    ['POST', '/v1/cashier/redemptions',           'cashier_redeem',              'kasir'],
+    ['POST', '/v1/cashier/purchases',             'cashier_purchase_create',     'kasir'],
+    ['GET',  '/v1/cashier/purchases/unmatched',   'cashier_purchases_unmatched', 'kasir'],
+    ['POST', '/v1/cashier/purchases/{id}/member', 'cashier_purchase_attach',     'kasir'],
+
+    ['GET',   '/v1/admin/members',                  'admin_members_list',       'admin'],
+    ['GET',   '/v1/admin/members/{id}',             'admin_member_get',         'admin'],
+    ['PATCH', '/v1/admin/members/{id}',             'admin_member_update',      'admin'],
+    ['POST',  '/v1/admin/members/{id}/adjustments', 'admin_member_adjust',      'admin'],
+    ['POST',  '/v1/admin/members/{id}/devices',     'admin_member_device_add',  'admin'],
+    ['GET',   '/v1/admin/point-rules',              'admin_point_rules_list',   'admin'],
+    ['POST',  '/v1/admin/point-rules',              'admin_point_rules_create', 'admin'],
+    ['GET',   '/v1/admin/staff',                    'admin_staff_list',         'admin'],
+    ['POST',  '/v1/admin/staff',                    'admin_staff_create',       'admin'],
+    ['PATCH', '/v1/admin/staff/{id}',               'admin_staff_update',       'admin'],
+    ['GET',   '/v1/admin/audit-log',                'admin_audit_log',          'admin'],
 ];
 
 function health(): never

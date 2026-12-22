@@ -70,6 +70,18 @@ foreach ([['CPX-128-BLK', 'Hitam', '#111111'], ['CPX-128-WHT', 'Putih', '#F5F5F5
     );
 }
 
+// --- accessory sample (2x points rate) and one reward, so Fase 1 flows have data ---
+$accId = (int) db_q("SELECT id FROM categories WHERE slug = 'aksesoris'")->fetchColumn();
+db_q(
+    "INSERT IGNORE INTO products (brand_id, category_id, name, slug, description, status) VALUES (?, ?, 'Contoh Case X', 'contoh-case-x', 'Aksesoris contoh untuk dev.', 'active')",
+    [$brandId, $accId]
+);
+$caseId = (int) db_q("SELECT id FROM products WHERE slug = 'contoh-case-x'")->fetchColumn();
+db_q("INSERT IGNORE INTO variants (product_id, sku, attrs_json, attrs_key, price) VALUES (?, 'CCX-CLR', ?, 'color=bening', 155000)", [$caseId, $json(['color' => 'Bening'])]);
+if (!db_q("SELECT 1 FROM rewards WHERE name = 'Contoh Voucher'")->fetchColumn()) {
+    db_q("INSERT INTO rewards (name, description, points_cost) VALUES ('Contoh Voucher', 'Reward contoh untuk dev.', 100)");
+}
+
 // --- initial published snapshots (v1) so public endpoints never read drafts ---
 $variants = db_q('SELECT sku, attrs_json, swatch_hex, srp, price, member_price FROM variants WHERE product_id = ? ORDER BY sort', [$productId])->fetchAll();
 foreach ($variants as &$v) {

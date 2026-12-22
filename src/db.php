@@ -53,3 +53,9 @@ function iso_utc(?string $dt): ?string
 {
     return $dt === null ? null : str_replace(' ', 'T', $dt) . 'Z';
 }
+
+/** True when $e is a duplicate-key error (1062) on the given unique index. */
+function is_dup(PDOException $e, string $index): bool
+{
+    return ($e->errorInfo[1] ?? 0) === 1062 && str_contains($e->getMessage(), $index);
+}

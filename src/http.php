@@ -117,3 +117,45 @@ function validate(array $errors): void
         throw new ApiError(422, 'VALIDATION_FAILED', 'Some fields are invalid', $errors);
     }
 }
+
+/** Trimmed string field, or '' when missing or not a string. */
+function str_in(array $in, string $key): string
+{
+    return is_string($in[$key] ?? null) ? trim($in[$key]) : '';
+}
+
+/** Numeric path segment -> int; anything else is a 404. */
+function path_id(string $id): int
+{
+    if (!ctype_digit($id) || strlen($id) > 18) {
+        throw new ApiError(404, 'NOT_FOUND', 'Resource not found');
+    }
+    return (int) $id;
+}
+
+/** Real calendar date YYYY-MM-DD, 1900 or later and not in the future. */
+function valid_birth_date(string $d): bool
+{
+    return preg_match('/^(\d{4})-(\d\d)-(\d\d)$/', $d, $m) === 1
+        && checkdate((int) $m[2], (int) $m[3], (int) $m[1])
+        && $d >= '1900-01-01' && $d <= gmdate('Y-m-d');
+}
+
+/** Required Idempotency-Key header matching $re. */
+function idempotency_key(string $re = '/^[A-Za-z0-9_-]{8,100}$/D', string $hint = '8-100 characters of A-Z a-z 0-9 _ -'): string
+{
+    $key = trim($_SERVER['HTTP_IDEMPOTENCY_KEY'] ?? '');
+    if (!preg_match($re, $key)) {
+        throw new ApiError(400, 'IDEMPOTENCY_KEY_REQUIRED', "Header Idempotency-Key is required: {$hint}");
+    }
+    return $key;
+}
+
+/** Paginated list response. $columns/$from/$order are trusted SQL; user values go in $params only. */
+function json_list(string $columns, string $from, array $params, string $order, callable $map): never
+{
+    [$page, $per, $offset] = pagination();
+    $total = (int) db_q("SELECT COUNT(*) FROM {$from}", $params)->fetchColumn();
+    $rows = db_q("SELECT {$columns} FROM {$from} ORDER BY {$order} LIMIT ? OFFSET ?", [...$params, $per, $offset])->fetchAll();
+    json_ok(array_map($map, $rows), ['total' => $total, 'page' => $page, 'per_page' => $per]);
+}

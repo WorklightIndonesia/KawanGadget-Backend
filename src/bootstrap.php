@@ -8,6 +8,9 @@ require __DIR__ . '/http.php';
 require __DIR__ . '/db.php';
 require __DIR__ . '/audit.php';
 require __DIR__ . '/auth.php';
+require __DIR__ . '/members.php';
+require __DIR__ . '/points.php';
+require __DIR__ . '/cashier.php';
 
 /** Loaded config array from ../config.php. */
 function config(): array
